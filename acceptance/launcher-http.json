@@ -1,0 +1,55 @@
+{
+  "model": "llama3:8b",
+  "question": "How many invoices had a total above the average of all invoices?",
+  "response": {
+    "success": false,
+    "trace_id": "7bffe770f8f24966bc01dd4cf1d34af1",
+    "exit_reason": "model_error",
+    "message": "The model service is currently unavailable.",
+    "analysis": null,
+    "sql": null,
+    "columns": [],
+    "rows": [],
+    "row_count": 0,
+    "truncated": false,
+    "warnings": [],
+    "repair_rounds": 0,
+    "repair_history": [],
+    "trace": [
+      {
+        "stage": "retrieval",
+        "ms": 1844.0
+      },
+      {
+        "stage": "planner",
+        "ms": 52765.0
+      }
+    ],
+    "metrics": {
+      "calls": 2,
+      "tokens": 3472,
+      "estimated_tokens": 3472,
+      "retries": 1,
+      "fallbacks": 0,
+      "failures": 2,
+      "sql_generations": 0,
+      "elapsed_s": 54.609
+    }
+  },
+  "reference": 179,
+  "frontend": true,
+  "session_cleanup": true,
+  "db_unchanged": true,
+  "metrics": {
+    "limit": 4,
+    "active": 0,
+    "peak": 1,
+    "completed": 1,
+    "rejected": 0,
+    "outcomes": {
+      "model_error": 1
+    },
+    "mean_ms": 57266.0,
+    "sessions": 0
+  }
+}

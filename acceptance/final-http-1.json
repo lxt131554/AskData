@@ -1,0 +1,73 @@
+{
+  "model": "llama3:8b",
+  "question": "How many invoices had a total above the average of all invoices?",
+  "response": {
+    "success": true,
+    "trace_id": "7daddd299b7d405bbd76cd2e7ee55495",
+    "exit_reason": "success",
+    "message": null,
+    "analysis": "查询结果\n{\"columns\":[\"count\"],\"rows\":[[179]]}",
+    "sql": "SELECT COUNT(*) AS count\nFROM Invoice\nWHERE Total > (SELECT AVG(Total) FROM Invoice)",
+    "columns": [
+      "count"
+    ],
+    "rows": [
+      [
+        179
+      ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "warnings": [],
+    "repair_rounds": 0,
+    "repair_history": [],
+    "trace": [
+      {
+        "stage": "retrieval",
+        "ms": 1250.0
+      },
+      {
+        "stage": "planner",
+        "ms": 8266.0
+      },
+      {
+        "stage": "sql",
+        "ms": 3016.0
+      },
+      {
+        "stage": "validator",
+        "ms": 4656.0
+      },
+      {
+        "stage": "summarizer",
+        "ms": 0.0
+      }
+    ],
+    "metrics": {
+      "calls": 3,
+      "tokens": 1979,
+      "estimated_tokens": 0,
+      "retries": 0,
+      "fallbacks": 0,
+      "failures": 0,
+      "sql_generations": 1,
+      "elapsed_s": 17.188
+    }
+  },
+  "reference": 179,
+  "frontend": true,
+  "session_cleanup": true,
+  "db_unchanged": true,
+  "metrics": {
+    "limit": 4,
+    "active": 0,
+    "peak": 1,
+    "completed": 1,
+    "rejected": 0,
+    "outcomes": {
+      "success": 1
+    },
+    "mean_ms": 19250.0,
+    "sessions": 0
+  }
+}

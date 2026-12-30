@@ -1,0 +1,12 @@
+................................................................ [ 21%]
+.................................................................... [ 43%]
+........................................................................ [ 67%]
+........................................................................... [ 92%]
+.......................                                                  [100%]
+============================== warnings summary ===============================
+..\.venv\lib\site-packages\fastapi\telemetry\_api.py:10
+  I:\简历\Project\AskData-main\.venv\lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+302 passed, 1 warning, 81 subtests passed in 60.52s (0:01:00)

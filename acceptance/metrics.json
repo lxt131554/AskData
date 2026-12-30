@@ -1,0 +1,108 @@
+{
+  "groups": {
+    "A": {
+      "n": 60,
+      "delivered": 58,
+      "tables": 660,
+      "calls": 60,
+      "wrong": 1,
+      "input_tokens": 115946,
+      "output_tokens": 4760,
+      "known_tokens": 120706,
+      "matched": 57,
+      "covered": 60,
+      "covered3": 36
+    },
+    "D": {
+      "n": 60,
+      "delivered": 60,
+      "tables": 386,
+      "calls": 60,
+      "wrong": 6,
+      "input_tokens": 76018,
+      "output_tokens": 4791,
+      "known_tokens": 80809,
+      "matched": 54,
+      "covered": 48,
+      "covered3": 24
+    },
+    "E": {
+      "n": 60,
+      "delivered": 60,
+      "tables": 476,
+      "calls": 60,
+      "wrong": 4,
+      "input_tokens": 91311,
+      "output_tokens": 4749,
+      "known_tokens": 96060,
+      "matched": 56,
+      "covered": 58,
+      "covered3": 34
+    },
+    "F": {
+      "n": 60,
+      "delivered": 57,
+      "tables": 476,
+      "calls": 118,
+      "wrong": 3,
+      "input_tokens": 192486,
+      "output_tokens": 13323,
+      "known_tokens": 205809,
+      "matched": 54,
+      "covered": 58,
+      "covered3": 34
+    },
+    "H": {
+      "n": 60,
+      "delivered": 56,
+      "tables": 476,
+      "calls": 249,
+      "wrong": 3,
+      "input_tokens": 352428,
+      "output_tokens": 21094,
+      "unknown_input_tokens": 1,
+      "unknown_output_tokens": 1,
+      "known_tokens": 373522,
+      "matched": 53,
+      "covered": 58,
+      "covered3": 34
+    }
+  },
+  "baseline_version": "b7efee3e4b0ec2e128e098000713bbbfee54355323ce7258e7e06429c3ab90c8",
+  "token_reduction": 39897,
+  "reduction_pct": 33.05303796000199,
+  "three_plus": 36,
+  "added": [
+    "T030",
+    "T042",
+    "T048",
+    "T049",
+    "T050",
+    "T051",
+    "T052",
+    "T054",
+    "T055",
+    "T057"
+  ],
+  "lost": [],
+  "matches_on_new": {
+    "D": 8,
+    "E": 9
+  },
+  "gained_results": [
+    "T012",
+    "T054"
+  ],
+  "lost_results": [],
+  "coverage_delta_pp": 27.77777777777778,
+  "h_pct": 88.33333333333333,
+  "h_missed": [
+    "T006",
+    "T022",
+    "T034",
+    "T042",
+    "T045",
+    "T047",
+    "T054"
+  ]
+}

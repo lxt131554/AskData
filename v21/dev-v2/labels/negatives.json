@@ -1,0 +1,37 @@
+{
+  "sales-08": {
+    "wrong": "SELECT MIN(id) FROM Orders WHERE bill='上海' GROUP BY bill ORDER BY MIN(id)",
+    "change": "UPDATE Orders SET bill='上海' WHERE id=3",
+    "equivalent": "SELECT id FROM Orders WHERE bill IN ('上海') ORDER BY id ASC"
+  },
+  "sales-15": {
+    "wrong": "SELECT DISTINCT o.person_id FROM Orders o JOIN Lines l ON o.id=l.order_id JOIN Items i ON i.id=l.item_id WHERE i.format IN ('MP3','MPEG audio') ORDER BY o.person_id",
+    "change": "INSERT INTO Lines VALUES(9,4,2,1)",
+    "equivalent": "SELECT o.person_id FROM Orders o WHERE EXISTS(SELECT 1 FROM Lines l JOIN Items i ON l.item_id=i.id WHERE l.order_id=o.id AND i.format='MP3') GROUP BY o.person_id ORDER BY o.person_id"
+  },
+  "sales-17": {
+    "wrong": "SELECT sum(DISTINCT cents) FROM Orders WHERE id IN (SELECT order_id FROM Refunds)",
+    "change": "INSERT INTO Refunds VALUES(5,1,10)",
+    "equivalent": "SELECT SUM(o.cents) FROM Orders o WHERE EXISTS(SELECT 1 FROM Refunds r WHERE r.order_id=o.id)"
+  },
+  "stock-07": {
+    "wrong": "SELECT id FROM Bins WHERE qty>=100",
+    "change": "UPDATE Bins SET qty=100 WHERE id=35",
+    "equivalent": "SELECT b.id FROM Bins b WHERE 100<b.qty"
+  },
+  "stock-08": {
+    "wrong": "SELECT count(*) FROM Bins WHERE qty>=100",
+    "change": "UPDATE Bins SET qty=100 WHERE id=35",
+    "equivalent": "SELECT COUNT(id) FROM Bins WHERE 100<qty"
+  },
+  "stock-14": {
+    "wrong": "SELECT d.owner,count(DISTINCT b.id) FROM Depots d JOIN Bins b ON b.depot_id=d.id GROUP BY d.owner ORDER BY d.owner",
+    "change": "INSERT INTO Bins VALUES(36,21,'D',2,0); INSERT INTO Moves VALUES(109,36,-1)",
+    "equivalent": "SELECT d.owner,count(*) FROM Bins b JOIN Depots d ON d.id=b.depot_id WHERE EXISTS(SELECT 1 FROM Moves m WHERE m.bin_id=b.id AND m.delta>0) GROUP BY d.owner ORDER BY d.owner"
+  },
+  "stock-16": {
+    "wrong": "SELECT bin_id,count(DISTINCT qty) FROM Holds GROUP BY bin_id ORDER BY bin_id",
+    "change": "UPDATE Holds SET qty=1 WHERE id=3; INSERT INTO Holds VALUES(5,32,1)",
+    "equivalent": "SELECT bin_id,count(id) FROM Holds GROUP BY bin_id ORDER BY bin_id"
+  }
+}

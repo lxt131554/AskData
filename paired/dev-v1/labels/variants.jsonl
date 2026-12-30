@@ -1,0 +1,2 @@
+{"domain": "sales", "changes": {"identity": "UPDATE People SET name='小白',home='北京' WHERE id=1", "ledger": "INSERT INTO Orders VALUES(6,2,NULL,'2026-01-31 12:00:00',155); INSERT INTO Lines VALUES(8,6,2,2); INSERT INTO Refunds VALUES(4,6,5)", "catalog": "UPDATE Items SET format='MP3' WHERE id=2"}}
+{"domain": "stock", "changes": {"supply": "UPDATE Bins SET qty=12 WHERE id=32; UPDATE Bins SET reserved=1 WHERE id=34", "movement": "INSERT INTO Moves VALUES(107,33,-4); INSERT INTO Moves VALUES(108,34,6)"}}

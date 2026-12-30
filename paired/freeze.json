@@ -1,0 +1,11 @@
+{
+  "build.py": "9901a77adc88997766eeaa799e98570656b6f4d3aca0ee8036d8680e93e46b01",
+  "score.py": "d4e0b6f1c002d60c49436aa168aa9826a8f105cf94fee67bea381781408364f9",
+  "dev-v1/inputs/sales.db": "b87108d6d65c4dd693d337198ba8a15ba6ad64236aa14d5d868ba5aaa10ce2cb",
+  "dev-v1/inputs/sales.jsonl": "22851e54bc7c5b00656c7c385a2af7c4cae69642f7ab66907229bd56ca396ca6",
+  "dev-v1/inputs/stock.db": "da363e7ea6cec690efe1f5d264419ba0490377e78100e2144943871e4ad1bbe2",
+  "dev-v1/inputs/stock.jsonl": "437af79e94db9d349c93f90ecdbb6d29c41feff8b42738dd3145dd1ef15505d7",
+  "dev-v1/labels/sales.jsonl": "beb453854369ea5dd7879595bac6e1cf7627ee179788104126a0dcdec57a9e8c",
+  "dev-v1/labels/stock.jsonl": "55db9ec695149eb664a235c549e61b46376044de2e14fc8dc7661e4782e791f5",
+  "dev-v1/labels/variants.jsonl": "437977c28fca47765fef7448675a760704210d84a3b2c80c8cdc3268e3f88916"
+}

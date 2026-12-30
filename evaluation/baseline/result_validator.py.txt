@@ -1,0 +1,132 @@
+# v2 LLM judge: given the FULL execution trace, decide whether the final
+# result actually answers the user's question.
+#
+# WHY THIS EXISTS: v1 only catches SQL that CRASHES. But the worst failures
+# run fine and return a wrong answer (bad join, missed filter, wrong table etc
+# no DB error exists for those — only an LLM comparing query vs. result
+# can catch them, locate WHICH stage went wrong, and route the repair.
+
+import sys
+import os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
+
+import json
+from typing import List, Dict, Any
+
+from langchain_core.prompts import ChatPromptTemplate
+from backend.core.llm import get_llm
+
+VALID_MODULES = ("schema_retrieval", "cot_generation", "sql_generation", "sql_execution")
+
+VALIDATION_PROMPT = """You are a strict QA judge for a Text2SQL system.
+Given the full execution trace below, decide whether the final result
+correctly answers the user's question.
+
+User question:
+{query}
+
+Schema used:
+{schema}
+
+CoT plan:
+{cot}
+
+SQL executed:
+{sql}
+
+Execution result:
+{execution_result}
+
+Previous repair attempts (empty if none):
+{repair_history}
+
+Judge carefully:
+- Did the plan capture ALL conditions in the question?
+- Does the SQL faithfully implement the plan?
+- Does the result plausibly answer the question? (empty results are
+  suspicious unless the question could genuinely have no matches)
+
+Return ONLY a JSON object, no markdown fences:
+If correct:
+{{"verdict": "pass", "reason": "<one sentence on why this answers the question>"}}
+If wrong:
+{{"verdict": "fail",
+  "error_stage": "<Schema retrieval | CoT planning | SQL generation | SQL execution>",
+  "problem": "<what went wrong, concretely>",
+  "callback_module": "<schema_retrieval | cot_generation | sql_generation | sql_execution>",
+  "suggestion": "<specific fix for that module to apply>"}}
+"""
+
+def _parse_validation(text: str) -> Dict[str, Any]:
+    text = text.strip()
+    if text.startswith("```"):
+        text = text.split("\n", 1)[1] if "\n" in text else text
+        if text.endswith("```"):
+            text = text[:-3]
+
+    try:
+        data = json.loads(text.strip())
+    except json.JSONDecodeError:
+        # judge produced garbage -> count as failure, default to SQL retry
+        return {
+            "verdict": "fail",
+            "error_stage": "SQL execution",
+            "problem": "validator output was not valid JSON",
+            "callback_module": "sql_generation",
+            "suggestion": "",
+            "raw": text,
+        }
+    
+    if data.get("verdict") == "pass":
+        # The judge does NOT write the user-facing answer — that is the
+        # summarizer's job, on a cheaper model. We still keep its one-line
+        # reason: forcing it to justify a pass improves the judgement itself,
+        # and it is what you read first when debugging a wrong pass.
+        return {"verdict": "pass", "reason": data.get("reason", ""), "raw": text}
+    
+    module = data.get("callback_module", "")
+    if module not in VALID_MODULES:
+        module = "sql_generation"  # safe default if the judge invents a module
+    return {
+        "verdict": "fail",
+        "error_stage": data.get("error_stage", ""),
+        "problem": data.get("problem", ""),
+        "callback_module": module,
+        "suggestion": data.get("suggestion", ""),
+        "raw": text,
+    }
+
+def validate_result(
+        query: str,
+        schema_text: str,
+        cot: Dict[str, Any],
+        sql: str,
+        execution_result: Dict[str, Any],
+        repair_history: List[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    if repair_history is None:
+        repair_history = []
+
+    # keep the trace compact as judge doesn't need 100 rows to judge
+    exec_summary = {
+        "success": execution_result["success"],
+        "error": execution_result["error"],
+        "columns": execution_result["columns"],
+        "row_count": execution_result["row_count"],
+        "rows_preview": execution_result["rows"][:10],
+    }
+
+    # the strong model: judging "this ran fine but is it the RIGHT answer?"
+    # is a harder call than writing the SQL was
+    llm = get_llm("validator")
+    prompt = ChatPromptTemplate.from_template(VALIDATION_PROMPT)
+    chain = prompt | llm
+    res = chain.invoke({
+        "query": query,
+        "schema": schema_text,
+        "cot": json.dumps(cot, ensure_ascii=False),
+        "sql": sql,
+        "execution_result": json.dumps(exec_summary, ensure_ascii=False),
+        "repair_history": json.dumps(repair_history, ensure_ascii=False),
+    })
+    return _parse_validation(res.content)

@@ -1,0 +1,4 @@
+Hybrid retrieval: {'level': 0, 'recall_k': 12, 'fusion_k': 25, 'rerank_k': 13, 'keyword_hits': 18, 'vector_hits': 12, 'candidates': 13, 'extra_terms': 0} [('Invoice', 'Total'), ('Invoice', 'InvoiceId'), ('Invoice', 'CustomerId'), ('InvoiceLine', 'InvoiceId'), ('InvoiceLine', 'InvoiceLineId'), ('Invoice', 'BillingPostalCode'), ('Invoice', 'BillingState'), ('InvoiceLine', 'Quantity'), ('Invoice', 'BillingCity'), ('InvoiceLine', 'UnitPrice'), ('Invoice', 'BillingCountry'), ('Invoice', 'InvoiceDate'), ('Invoice', 'BillingAddress')]
+Bridge tables (fixed endpoints Artist, Invoice): ['Album', 'Track', 'InvoiceLine']
+Fixed example SQL: SELECT COUNT(*) FROM Invoice WHERE Total > (SELECT AVG(Total) FROM Invoice) => [[179]]
+Column ACL, read-only, truncation, fingerprint, call budget and unchanged DB: OK

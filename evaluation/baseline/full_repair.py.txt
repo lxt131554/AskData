@@ -1,0 +1,185 @@
+# v2 full repair loop: run the pipeline, ask the LLM judge, and on failure
+# roll back ONLY the stages downstream of the fault, then re-run.
+#
+#   schema_retrieval fault -> redo everything (wider retrieval net)
+#   cot_generation fault   -> keep retrieval, redo plan (with judge's hint)
+#   sql_* fault            -> keep retrieval + plan, redo SQL (hint as feedback)
+#
+# usage:
+#   python backend/validation/full_repair.py "your question"
+
+import sys
+import os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
+
+import json
+from typing import Dict, Any
+
+from backend.retrieval.keyword_extractor import extract_keywords
+from backend.retrieval.hybrid_retriever import (
+    hybrid_retrieve,
+    get_fusion_top_k,
+    get_rerank_top_k,
+)
+from backend.retrieval.rerank_retriever import rerank_by_model
+from backend.cot.cot_generator import generate_cot
+from backend.cot.schema_graph import build_schema_graph, format_schema_graph
+from backend.validation.repair_pipeline import run_sql_with_retry
+from backend.validation.result_validator import validate_result
+from backend.summary.summarizer import summarize_result
+from backend.sql.sql_executor import format_result
+
+MAX_REPAIR_ROUNDS = 2
+
+# How much wider to cast the net when the judge blames the retrieval stage.
+WIDER_MULTIPLIER = 2
+
+
+def _retrieve(query: str, wider: bool = False):
+    keywords = extract_keywords(query)
+    keyword_count = len(keywords)
+
+    # top-k policy lives in hybrid_retriever; we only scale it here
+    fusion_top_k = get_fusion_top_k(keyword_count)
+    rerank_top_k = get_rerank_top_k(keyword_count)
+
+    if wider:
+        # A retrieval fault means the right field was never recalled at all.
+        # Widening only the rerank budget cannot fix that — the field is not
+        # in the candidate set for the reranker to promote. The COARSE stage
+        # has to bring in more candidates too.
+        fusion_top_k = fusion_top_k * WIDER_MULTIPLIER
+        rerank_top_k = rerank_top_k * WIDER_MULTIPLIER
+
+    hybrid = hybrid_retrieve(
+        query=query,
+        keywords=keywords,
+        final_top_k=fusion_top_k,
+    )
+
+    return rerank_by_model(
+        query=query,
+        candidates=hybrid["results"],
+        top_k=rerank_top_k,
+    )
+
+
+def run_with_validation(query: str, max_rounds: int = MAX_REPAIR_ROUNDS, verbose: bool = True) -> Dict[str, Any]:
+    memory: Dict[str, Any] = {}
+    repair_history = []
+
+    for round_index in range(max_rounds + 1):
+        if verbose and round_index > 0:
+            print(f"\n--- repair round {round_index} ---")
+
+        # stage 1: retrieval (skipped if a previous round's result survived rollback)
+        if "reranked" not in memory:
+            memory["reranked"] = _retrieve(query, wider=(round_index > 0))
+            if verbose:
+                fields = [f"{i['table_name']}.{i['field_name']}" for i in memory["reranked"]]
+                print(f"[retrieval] {fields}")
+
+        # stage 2: CoT (judge's suggestion becomes a hint on repair rounds)
+        if "cot" not in memory:
+            hint = memory.pop("cot_hint", None)
+            memory["cot"] = generate_cot(query, memory["reranked"], repair_hint=hint)
+
+            # TEMP: demo the judge repair 
+            # if round_index == 0:
+            #     memory["cot"]["instruction"] = "join users with trade_summary on user_id and filter for interest rates LESS than 3.5"
+
+            if verbose:
+                print(f"[cot] {json.dumps(memory['cot'], ensure_ascii=False)}")
+
+        # stage 3+4: SQL with v1 crash-retry (judge's suggestion rides the
+        # existing error_feedback channel — no new plumbing needed)
+        if "result" not in memory:
+            sql_hint = memory.pop("sql_hint", None)
+            error_feedback = None
+            if sql_hint:
+                error_feedback = {"sql": sql_hint["sql"], "error": f"Validator feedback: {sql_hint['suggestion']}"}
+            memory["result"] = run_sql_with_retry(memory["cot"], memory["reranked"],
+                                                  error_feedback=error_feedback)
+            if verbose:
+                print(f"[sql] attempts={len(memory['result']['attempts'])}")
+
+        # stage 5: the judge
+        schema_text = format_schema_graph(build_schema_graph(memory["reranked"]))
+        verdict = validate_result(
+            query=query,
+            schema_text=schema_text,
+            cot=memory["cot"],
+            sql=memory["result"]["sql"],
+            execution_result=memory["result"],
+            repair_history=repair_history,
+        )
+
+        if verdict["verdict"] == "pass":
+            # stage 6: the judge only certified the result. Writing the answer
+            # the user actually reads is a separate job on the cheap model —
+            # the reasoning risk was spent upstream.
+            if verbose:
+                print(f"[judge] PASS - {verdict['reason']}")
+
+            analysis = summarize_result(
+                query=query,
+                sql=memory["result"]["sql"],
+                execution_result=memory["result"],
+            )
+
+            return {
+                "success": True,
+                "analysis": analysis,
+                "judge_reason": verdict["reason"],
+                "result": memory["result"],
+                "cot": memory["cot"],
+                "rounds_used": round_index,
+                "repair_history": repair_history,
+            }
+
+        if verbose:
+            print(f"[judge] FAIL at {verdict['error_stage']} -> callback {verdict['callback_module']}")
+            print(f"        problem: {verdict['problem']}")
+
+        repair_history.append({
+            "round": round_index,
+            "error_stage": verdict["error_stage"],
+            "problem": verdict["problem"],
+            "callback_module": verdict["callback_module"],
+        })
+
+        # roll back memory to the faulty stage, planting the judge's hint
+        module = verdict["callback_module"]
+        if module == "schema_retrieval":
+            memory = {}
+        elif module == "cot_generation":
+            memory = {"reranked": memory["reranked"], "cot_hint": verdict["suggestion"]}
+        else:  # sql_generation / sql_execution
+            memory = {
+                "reranked": memory["reranked"],
+                "cot": memory["cot"],
+                "sql_hint": {"sql": memory["result"]["sql"], "suggestion": verdict["suggestion"]},
+            }
+
+    return {
+        "success": False,
+        "analysis": None,
+        "repair_history": repair_history,
+        "rounds_used": max_rounds,
+    }
+
+
+if __name__ == "__main__":
+    query = sys.argv[1] if len(sys.argv) > 1 else "Which users have interest rate higher than 3.5?"
+    print(f"Query: {query}\n")
+    out = run_with_validation(query)
+
+    if out["success"]:
+        print(f"\nPASSED after {out['rounds_used']} repair round(s)")
+        print("\nAnalysis:")
+        print(out["analysis"])
+        print("\nData:")
+        print(format_result(out["result"]))
+    else:
+        print("\nFAILED after all repair rounds:")
+        print(json.dumps(out["repair_history"], indent=2, ensure_ascii=False))

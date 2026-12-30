@@ -1,0 +1,24 @@
+{"id": "D001", "question": "How many employees started work in each calendar year? Return year as text and headcount, earliest year first."}
+{"id": "D002", "question": "For each catalogue unit price, show the price and the number of tracks, cheapest first."}
+{"id": "D003", "question": "What were the three highest grossing months in 2024? Use invoice totals and show YYYY-MM and sales to two decimals, highest sales first and earlier month first for ties."}
+{"id": "D004", "question": "How many artist names start with the word The followed by a space, ignoring case?"}
+{"id": "D005", "question": "How many customer profiles have a null company?"}
+{"id": "D006", "question": "Which playlist names occur more than once? Give name and number of playlists, sorted by name."}
+{"id": "D007", "question": "Give the track ID, title and duration in milliseconds of the shortest Jazz track. In a tie take the lowest track ID."}
+{"id": "D008", "question": "How many albums are credited to Led Zeppelin?"}
+{"id": "D009", "question": "Which five invoices with at least ten line items were issued first? Give invoice ID, timestamp and line count in date order, then by ID."}
+{"id": "D010", "question": "For every employee with assigned customers, show the staff ID, surname and number of assigned customers. Sort by surname then staff ID."}
+{"id": "D011", "question": "How much storage in bytes do tracks take up for each media format? List the format name and sum of bytes, largest first and then by name."}
+{"id": "D012", "question": "How many artists have no albums in the catalogue?"}
+{"id": "D013", "question": "How many Iron Maiden tracks run longer than five minutes?"}
+{"id": "D014", "question": "Which formats are used for Classical tracks? Show each distinct media type name alphabetically."}
+{"id": "D015", "question": "What is the combined running time in milliseconds of the Grunge playlist?"}
+{"id": "D016", "question": "What was the very first track billed in Germany? Return its title and the invoice number, breaking date ties by invoice number then invoice line ID, lowest first."}
+{"id": "D017", "question": "How many different albums by title have customers living in France purchased?"}
+{"id": "D018", "question": "Rank buyers by their lifetime spending on Metal tracks. Give the top four customer IDs, surnames and amounts to two decimals, highest first, breaking ties by lower ID."}
+{"id": "D019", "question": "For support reps whose customers were billed in 2023, show employee ID, first name and the sum of those invoice totals rounded to cents. Sort by employee ID."}
+{"id": "D020", "question": "How many copies of tracks by Queen have been sold overall?"}
+{"id": "D021", "question": "Which three playlists contain the most Rock tracks? Give playlist ID, name and count, descending by count and then by ascending playlist ID."}
+{"id": "D022", "question": "Which albums had at least ten different tracks sold? Show up to five album IDs, titles and distinct track counts in ascending album ID order."}
+{"id": "D023", "question": "List each media format that sold Blues tracks and how many units it sold. Return format name and total quantity, ordered by format name."}
+{"id": "D024", "question": "How many different track titles did customers assigned to Jane Peacock buy in 2022?"}

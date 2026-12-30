@@ -1,0 +1,60 @@
+{"id": "T001", "question": "What are the earliest and latest invoice dates? Give just the two calendar dates in YYYY-MM-DD format."}
+{"id": "T002", "question": "Which five customer countries have the most registered accounts? Return country and headcount, largest groups first, with alphabetical country as the tie breaker."}
+{"id": "T003", "question": "What is the average length in seconds of tracks without a composer credit (null composer)? Round to two decimals."}
+{"id": "T004", "question": "List the first and last names of employees who have no manager, sorted by surname and then first name."}
+{"id": "T005", "question": "Show the IDs and titles of the first four albums containing 'Best Of' in the title, ignoring case and sorting by album ID."}
+{"id": "T006", "question": "Which track IDs have the most units sold? Give the top five with units sold, descending by quantity then ascending by track ID."}
+{"id": "T007", "question": "How many different tracks belong to both playlist 5 and playlist 11?"}
+{"id": "T008", "question": "How many invoices had a total above the average of all invoices?"}
+{"id": "T009", "question": "Which genres have a slash in their name? Return just the genre names in alphabetical order."}
+{"id": "T010", "question": "For each US billing state with at least ten invoices, give the state code and the highest individual invoice total, ordered by state code."}
+{"id": "T011", "question": "How many customers list a phone number but no fax number? Count non-null phone and null fax fields."}
+{"id": "T012", "question": "Show titles shared by at least three different tracks. Give the five most frequent such titles and their counts, most frequent first, then by title."}
+{"id": "T013", "question": "Display the IDs and names of empty playlists in ascending ID order."}
+{"id": "T014", "question": "Which five customers living in Canada spent the most, based on all their invoices? Give first name, last name and total to the nearest cent, highest first, with ties broken by smaller customer ID."}
+{"id": "T015", "question": "What is the name of the artist credited on the album 'Balls to the Wall'?"}
+{"id": "T016", "question": "Which three genres have the longest average track duration? Give genre name and average milliseconds rounded to a whole number. Sort by exact average descending, then by name."}
+{"id": "T017", "question": "How many tracks have never been billed to anyone?"}
+{"id": "T018", "question": "Which albums have a total playing time over two hours? Show the first four IDs and titles by album ID, plus their total milliseconds."}
+{"id": "T019", "question": "How many units were sold on invoices billed to Brazil in the first half of 2023?"}
+{"id": "T020", "question": "Which support representatives handle accounts in India? Give each distinct first and last name pair sorted by last name, then first name."}
+{"id": "T021", "question": "How many tracks in the 'Protected AAC audio file' format cost less than one dollar in the catalogue?"}
+{"id": "T022", "question": "In order of invoice line ID, give the title, price paid per unit and quantity for each item on invoice 2."}
+{"id": "T023", "question": "How many albums have at least one track with a null composer and at least one with a non-null composer? Only count albums that exist in the album catalogue."}
+{"id": "T024", "question": "Which customer companies have at least one invoice above ten dollars? List up to five distinct non-null company names alphabetically."}
+{"id": "T025", "question": "Give me the five longest songs by AC/DC. Show title and duration in milliseconds from longest to shortest, preferring smaller track IDs on ties."}
+{"id": "T026", "question": "What album titles contain at least one track classified as Opera? Show each title once, alphabetically."}
+{"id": "T027", "question": "Which playlists contain the track titled 'Balls to the Wall'? Give playlist ID and name for each match, ordered by ID, without duplicate playlists."}
+{"id": "T028", "question": "Give me the three highest grossing genres by line-item revenue. Show genre and revenue rounded to cents, descending by revenue then ascending by genre name."}
+{"id": "T029", "question": "For each employee with at least one assigned customer invoice, show their last name and the date of the earliest such invoice (YYYY-MM-DD). Order by employee ID."}
+{"id": "T030", "question": "Who bought the widest variety of tracks, measured by distinct track IDs? Give the top three customer IDs, first and last names and distinct counts, most first, then lowest ID."}
+{"id": "T031", "question": "How many distinct genre names are available in the 'MPEG audio file' format?"}
+{"id": "T032", "question": "Which single track billed to the USA in 2024 had the largest file? Give its track ID, title and size in bytes. If tied, use the lowest ID."}
+{"id": "T033", "question": "How many distinct tracks on the 'Brazilian Music' playlist have never sold?"}
+{"id": "T034", "question": "Which media formats have been used within a single album alongside other formats? Show up to five album IDs, titles and distinct format names, ordered by album ID then format name."}
+{"id": "T035", "question": "Among albums with at least one track, which have no purchases at all? Give the first five album IDs and titles in ascending ID order."}
+{"id": "T036", "question": "For each audio or video format with sales, what was the highest unit price actually paid? Give the media format name followed by the price, sorted by name."}
+{"id": "T037", "question": "Which artists have tracks on five or more different playlists? Show the first five artist IDs, names and playlist counts in ascending artist ID order."}
+{"id": "T038", "question": "Which four billing countries sold the most Jazz units? Give country and units, highest first then alphabetically."}
+{"id": "T039", "question": "For each genre on the 'Heavy Metal Classic' playlist, show its name and the length in milliseconds of its longest track there. Sort by genre name."}
+{"id": "T040", "question": "Which employee supported the customer on the invoice with the most units? Return employee first name, last name, invoice ID and total units. Break ties with the lowest invoice ID."}
+{"id": "T041", "question": "Which genres appear in the catalogues of both Metallica and Black Sabbath? Return distinct genre names in alphabetical order."}
+{"id": "T042", "question": "How many different customers living in the UK bought at least one track longer than six minutes?"}
+{"id": "T043", "question": "For tracks on the 'Classical' playlist, show each media format and its average file size in bytes, rounded to the nearest integer and sorted by format name."}
+{"id": "T044", "question": "Which album titles were billed on invoice number 3? Give each title once in alphabetical order, followed by the full invoice timestamp."}
+{"id": "T045", "question": "Which playlists included tracks that were billed in Australia? List distinct playlist IDs and names by ascending ID."}
+{"id": "T046", "question": "Which artists appear on the Grunge playlist? Return the first five distinct artist names in alphabetical order."}
+{"id": "T047", "question": "How many distinct registered customers bought something by Deep Purple?"}
+{"id": "T048", "question": "Which three artists generated the most sales in 2022 based on invoice line amounts? Give artist ID, name and sales rounded to cents, largest first then by lower artist ID."}
+{"id": "T049", "question": "For each support rep whose customers bought Latin music, show the rep's employee ID, surname and number of distinct Latin buyers. Sort by employee ID."}
+{"id": "T050", "question": "Which two employee surnames are associated with the most distinct artists purchased by their assigned customers? Group by surname and return surname and count, highest first then surname."}
+{"id": "T051", "question": "For buyers living in Brazil, what are the three most frequently purchased genres by units? Return name and units, descending by units then alphabetical."}
+{"id": "T052", "question": "Which customers have purchased songs from the 'Heavy Metal Classic' playlist? Show the first five distinct customer IDs with first and last names by ID."}
+{"id": "T053", "question": "For each media format sold to customers living in Germany, give the name of the format and the total listening time purchased in milliseconds, counting copies. Sort by format name."}
+{"id": "T054", "question": "For albums credited to U2, what was the last date each was billed? Give up to five album IDs, titles and dates (YYYY-MM-DD) with sales, most recent date first then ascending album ID."}
+{"id": "T055", "question": "Which genre names occur in at least three different albums by Iron Maiden that had sales in that genre? Give genre name and count of qualifying albums, sorted by name."}
+{"id": "T056", "question": "Among customers living in the USA, who has bought both Rock and Jazz tracks? Give the first five qualifying customer IDs and last names in customer ID order."}
+{"id": "T057", "question": "For each support rep with purchases in the 'Protected MPEG-4 video file' format by their customers, give the rep's first name, surname and number of distinct invoices containing this format. Order by employee ID."}
+{"id": "T058", "question": "Which artists had the most distinct tracks on the 'Brazilian Music' playlist that never sold? Return the top three artist names and counts, grouped by artist name, highest count first then alphabetically. Only include artists with unsold tracks there."}
+{"id": "T059", "question": "For purchases billed to Canada, which three album titles generated the most Rock sales? Combine identical titles. Give title and line-item revenue rounded to cents, highest first then by title."}
+{"id": "T060", "question": "For each support rep with customers who purchased tracks on the 'Classical' playlist, what are the rep's ID, last name and total units of those tracks bought by their customers? Order by staff ID."}

@@ -1,0 +1,84 @@
+# v1 repair loop: retry only the SQL-generation stage.
+#
+# if the SQL fails to execute, feed (failed sql + db error) back to the
+# generator and try again, up to MAX_RETRIES times.
+#
+# v2: will add an LLM result-validator that can also catch
+# "ran fine but wrong answer" and route back to schema/CoT stages,
+# matching the original design (error stages + callback modules).
+
+import sys
+import os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
+
+import json
+from typing import List, Dict, Any
+
+from backend.sql.sql_generator import generate_sql
+from backend.sql.sql_executor import execute_sql, format_result
+
+MAX_RETRIES = 2
+
+"""
+returns the executor's result dict, plus an "attempts" list showing
+every SQL tried and its outcome — great for debugging AND for the demo
+(the retry history is visible proof the self-repair loop works).
+"""
+def run_sql_with_retry(
+        cot: Dict[str, Any],
+        rerank_results: List[Dict[str, Any]],
+        max_retries: int = MAX_RETRIES,
+        error_feedback: Dict[str, str] = None
+) -> Dict[str, Any]:
+    attempts = []
+    result = None
+
+    for attempt in range(max_retries + 1):
+        sql = generate_sql(cot, rerank_results, error_feedback)
+
+        # REMOVE LATER: force attempt 1 to fail for testing, to demo the self-repair loop
+        # if attempt == 0:
+        #     sql = sql.replace("interest_rate", "wrong_col")
+
+        result = execute_sql(sql)
+        attempts.append({
+            "attempt": attempt + 1,
+            "sql": sql,
+            "success": result["success"],
+            "error": result["error"],
+        })
+
+        if result["success"]:
+            break
+
+        # pass this failure to the next generation round
+        error_feedback = {"sql": sql, "error": result["error"]}
+
+    result["attempts"] = attempts
+    return result
+
+if __name__ == "__main__":
+    # end-to-end run: CoT -> SQL -> execute (with retry).
+    # makes real LLM calls.
+    from backend.cot.cot_generator import generate_cot
+
+    mock_rerank_results = [
+        {"table_name": "trade_summary", "field_name": "interest_rate", "field_id": "5"},
+        {"table_name": "users",         "field_name": "user_id",       "field_id": "0"},
+    ]
+    query = "Which users have interest rate higher than 3.5?"
+
+    print(f"Query: {query}\n")
+    cot = generate_cot(query, mock_rerank_results)
+    print("Plan:")
+    print(json.dumps(cot, indent=2, ensure_ascii=False))
+
+    result = run_sql_with_retry(cot, mock_rerank_results)
+
+    print(f"\nAttempts: {len(result['attempts'])}")
+    for a in result["attempts"]:
+        status = "OK" if a["success"] else f"FAILED ({a['error']})"
+        print(f"  [{a['attempt']}] {status}")
+
+    print("\nFinal result:")
+    print(format_result(result))

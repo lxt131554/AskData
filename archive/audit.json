@@ -1,0 +1,521 @@
+{
+  "slots": {
+    "sales-01/A": {
+      "known": {
+        "input": 470,
+        "output": 54,
+        "micro_cny": 6936
+      },
+      "calls": 1,
+      "pending": 0,
+      "ms": 2073.533,
+      "exit": "success",
+      "role_ms": [
+        [
+          "coder",
+          2024.691,
+          "ok"
+        ]
+      ],
+      "stage_ms": [
+        [
+          "retrieval",
+          0.0
+        ],
+        [
+          "sql",
+          2078.0
+        ],
+        [
+          "summarizer",
+          0.0
+        ]
+      ],
+      "retries": 0,
+      "raw_sql": [
+        "```sql\nSELECT \n    p.name AS 姓名,\n    COUNT(DISTINCT o.id) AS 笔数\nFROM People p\nJOIN Orders o ON o.person_id = p.id\nGROUP BY p.name\nORDER BY p.name ASC;\n```"
+      ],
+      "first_sql": "SELECT \n    p.name AS 姓名,\n    COUNT(DISTINCT o.id) AS 笔数\nFROM People p\nJOIN Orders o ON o.person_id = p.id\nGROUP BY p.name\nORDER BY p.name ASC",
+      "last_sql": "SELECT \n    p.name AS 姓名,\n    COUNT(DISTINCT o.id) AS 笔数\nFROM People p\nJOIN Orders o ON o.person_id = p.id\nGROUP BY p.name\nORDER BY p.name ASC",
+      "delivered_sql": "SELECT \n    p.name AS 姓名,\n    COUNT(DISTINCT o.id) AS 笔数\nFROM People p\nJOIN Orders o ON o.person_id = p.id\nGROUP BY p.name\nORDER BY p.name ASC",
+      "rows": [
+        [
+          "万青",
+          1
+        ],
+        [
+          "小白",
+          1
+        ],
+        [
+          "阿云",
+          3
+        ]
+      ],
+      "tables": [
+        [
+          "Items",
+          "Lines",
+          "Orders",
+          "People",
+          "Refunds"
+        ]
+      ],
+      "first_base": true,
+      "first_robust": true,
+      "base": true,
+      "strict": true,
+      "judge": null,
+      "variant_failures": []
+    },
+    "sales-01/E": {
+      "known": {
+        "input": 354,
+        "output": 54,
+        "micro_cny": 5544
+      },
+      "calls": 1,
+      "pending": 0,
+      "ms": 2617.058,
+      "exit": "success",
+      "role_ms": [
+        [
+          "coder",
+          2372.815,
+          "ok"
+        ]
+      ],
+      "stage_ms": [
+        [
+          "retrieval",
+          234.0
+        ],
+        [
+          "sql",
+          2375.0
+        ],
+        [
+          "summarizer",
+          0.0
+        ]
+      ],
+      "retries": 0,
+      "raw_sql": [
+        "```sql\nSELECT \n    p.name AS 姓名,\n    COUNT(DISTINCT o.id) AS 笔数\nFROM People p\nJOIN Orders o ON p.id = o.person_id\nGROUP BY p.name\nORDER BY p.name ASC;\n```"
+      ],
+      "first_sql": "SELECT \n    p.name AS 姓名,\n    COUNT(DISTINCT o.id) AS 笔数\nFROM People p\nJOIN Orders o ON p.id = o.person_id\nGROUP BY p.name\nORDER BY p.name ASC",
+      "last_sql": "SELECT \n    p.name AS 姓名,\n    COUNT(DISTINCT o.id) AS 笔数\nFROM People p\nJOIN Orders o ON p.id = o.person_id\nGROUP BY p.name\nORDER BY p.name ASC",
+      "delivered_sql": "SELECT \n    p.name AS 姓名,\n    COUNT(DISTINCT o.id) AS 笔数\nFROM People p\nJOIN Orders o ON p.id = o.person_id\nGROUP BY p.name\nORDER BY p.name ASC",
+      "rows": [
+        [
+          "万青",
+          1
+        ],
+        [
+          "小白",
+          1
+        ],
+        [
+          "阿云",
+          3
+        ]
+      ],
+      "tables": [
+        [
+          "Lines",
+          "Orders",
+          "People"
+        ]
+      ],
+      "first_base": true,
+      "first_robust": true,
+      "base": true,
+      "strict": true,
+      "judge": null,
+      "variant_failures": []
+    },
+    "sales-01/H": {
+      "known": {
+        "input": 2062,
+        "output": 220,
+        "micro_cny": 30024
+      },
+      "calls": 3,
+      "pending": 0,
+      "ms": 8581.252,
+      "exit": "success",
+      "role_ms": [
+        [
+          "planner",
+          3625.342,
+          "ok"
+        ],
+        [
+          "coder",
+          1863.435,
+          "ok"
+        ],
+        [
+          "validator",
+          2829.862,
+          "ok"
+        ]
+      ],
+      "stage_ms": [
+        [
+          "retrieval",
+          234.0
+        ],
+        [
+          "planner",
+          3625.0
+        ],
+        [
+          "sql",
+          1875.0
+        ],
+        [
+          "validator",
+          2844.0
+        ],
+        [
+          "summarizer",
+          0.0
+        ]
+      ],
+      "retries": 0,
+      "raw_sql": [
+        "```sql\nSELECT \n    People.name AS 姓名,\n    COUNT(Orders.id) AS 笔数\nFROM People\nINNER JOIN Orders ON Orders.person_id = People.id\nGROUP BY People.name\nORDER BY People.name ASC;\n```"
+      ],
+      "first_sql": "SELECT \n    People.name AS 姓名,\n    COUNT(Orders.id) AS 笔数\nFROM People\nINNER JOIN Orders ON Orders.person_id = People.id\nGROUP BY People.name\nORDER BY People.name ASC",
+      "last_sql": "SELECT \n    People.name AS 姓名,\n    COUNT(Orders.id) AS 笔数\nFROM People\nINNER JOIN Orders ON Orders.person_id = People.id\nGROUP BY People.name\nORDER BY People.name ASC",
+      "delivered_sql": "SELECT \n    People.name AS 姓名,\n    COUNT(Orders.id) AS 笔数\nFROM People\nINNER JOIN Orders ON Orders.person_id = People.id\nGROUP BY People.name\nORDER BY People.name ASC",
+      "rows": [
+        [
+          "万青",
+          1
+        ],
+        [
+          "小白",
+          1
+        ],
+        [
+          "阿云",
+          3
+        ]
+      ],
+      "tables": [
+        [
+          "Lines",
+          "Orders",
+          "People"
+        ]
+      ],
+      "first_base": true,
+      "first_robust": true,
+      "base": true,
+      "strict": true,
+      "judge": {
+        "eligible": true,
+        "initial_decision": "pass",
+        "first_base": true,
+        "repaired": false,
+        "spoiled": false,
+        "false_reject": false,
+        "first_false_reject": false,
+        "correct_reject": false,
+        "wrong_release": false,
+        "undelivered": false,
+        "additional_calls": 1,
+        "extra_known_tokens": 998,
+        "extra_known_micro_cny": 12624,
+        "unknown_cost_calls": 0
+      },
+      "variant_failures": []
+    },
+    "stock-02/E": {
+      "known": {
+        "input": 358,
+        "output": 99,
+        "micro_cny": 6672
+      },
+      "calls": 1,
+      "pending": 0,
+      "ms": 3764.598,
+      "exit": "success",
+      "role_ms": [
+        [
+          "coder",
+          3623.134,
+          "ok"
+        ]
+      ],
+      "stage_ms": [
+        [
+          "retrieval",
+          125.0
+        ],
+        [
+          "sql",
+          3641.0
+        ],
+        [
+          "summarizer",
+          0.0
+        ]
+      ],
+      "retries": 0,
+      "raw_sql": [
+        "```sql\nSELECT \n    d.region,\n    p.team,\n    SUM(b.qty - b.reserved) AS available_qty\nFROM Bins b\nINNER JOIN Depots d ON b.depot_id = d.id\nINNER JOIN People p ON d.owner = p.id\nLEFT JOIN Holds h ON b.id = h.bin_id\nGROUP BY d.region, p.team\nORDER BY d.region, p.team;\n```"
+      ],
+      "first_sql": "SELECT \n    d.region,\n    p.team,\n    SUM(b.qty - b.reserved) AS available_qty\nFROM Bins b\nINNER JOIN Depots d ON b.depot_id = d.id\nINNER JOIN People p ON d.owner = p.id\nLEFT JOIN Holds h ON b.id = h.bin_id\nGROUP BY d.region, p.team\nORDER BY d.region, p.team",
+      "last_sql": "SELECT \n    d.region,\n    p.team,\n    SUM(b.qty - b.reserved) AS available_qty\nFROM Bins b\nINNER JOIN Depots d ON b.depot_id = d.id\nINNER JOIN People p ON d.owner = p.id\nLEFT JOIN Holds h ON b.id = h.bin_id\nGROUP BY d.region, p.team\nORDER BY d.region, p.team",
+      "delivered_sql": "SELECT \n    d.region,\n    p.team,\n    SUM(b.qty - b.reserved) AS available_qty\nFROM Bins b\nINNER JOIN Depots d ON b.depot_id = d.id\nINNER JOIN People p ON d.owner = p.id\nLEFT JOIN Holds h ON b.id = h.bin_id\nGROUP BY d.region, p.team\nORDER BY d.region, p.team",
+      "rows": [
+        [
+          "北",
+          "乙",
+          1
+        ],
+        [
+          "北",
+          "甲",
+          12
+        ],
+        [
+          "南",
+          "乙",
+          10
+        ]
+      ],
+      "tables": [
+        [
+          "Bins",
+          "Depots",
+          "Holds",
+          "People"
+        ]
+      ],
+      "first_base": false,
+      "first_robust": false,
+      "base": false,
+      "strict": false,
+      "judge": null,
+      "variant_failures": [
+        "movement",
+        "new_bin",
+        "above",
+        "ties",
+        "tail",
+        "supply_balanced",
+        "probe-stock-07",
+        "probe-stock-14",
+        "probe-stock-16"
+      ]
+    },
+    "stock-02/H": {
+      "known": {
+        "input": 2020,
+        "output": 190,
+        "micro_cny": 28800
+      },
+      "calls": 3,
+      "pending": 0,
+      "ms": 7048.143,
+      "exit": "success",
+      "role_ms": [
+        [
+          "planner",
+          3085.05,
+          "ok"
+        ],
+        [
+          "coder",
+          1710.145,
+          "ok"
+        ],
+        [
+          "validator",
+          2108.699,
+          "ok"
+        ]
+      ],
+      "stage_ms": [
+        [
+          "retrieval",
+          125.0
+        ],
+        [
+          "planner",
+          3093.0
+        ],
+        [
+          "sql",
+          1719.0
+        ],
+        [
+          "validator",
+          2110.0
+        ],
+        [
+          "summarizer",
+          0.0
+        ]
+      ],
+      "retries": 0,
+      "raw_sql": [
+        "```sql\nSELECT\n    sku,\n    SUM(qty - reserved) AS available_qty\nFROM Bins\nGROUP BY sku;\n```"
+      ],
+      "first_sql": "SELECT\n    sku,\n    SUM(qty - reserved) AS available_qty\nFROM Bins\nGROUP BY sku",
+      "last_sql": "SELECT\n    sku,\n    SUM(qty - reserved) AS available_qty\nFROM Bins\nGROUP BY sku",
+      "delivered_sql": "SELECT\n    sku,\n    SUM(qty - reserved) AS available_qty\nFROM Bins\nGROUP BY sku",
+      "rows": [
+        [
+          "A",
+          7
+        ],
+        [
+          "B",
+          9
+        ],
+        [
+          "C",
+          1
+        ]
+      ],
+      "tables": [
+        [
+          "Bins",
+          "Depots",
+          "Holds",
+          "People"
+        ]
+      ],
+      "first_base": false,
+      "first_robust": false,
+      "base": false,
+      "strict": false,
+      "judge": {
+        "eligible": true,
+        "initial_decision": "pass",
+        "first_base": false,
+        "repaired": false,
+        "spoiled": false,
+        "false_reject": false,
+        "first_false_reject": false,
+        "correct_reject": false,
+        "wrong_release": true,
+        "undelivered": false,
+        "additional_calls": 1,
+        "extra_known_tokens": 952,
+        "extra_known_micro_cny": 11988,
+        "unknown_cost_calls": 0
+      },
+      "variant_failures": [
+        "movement",
+        "new_bin",
+        "above",
+        "ties",
+        "tail",
+        "supply_balanced",
+        "probe-stock-07",
+        "probe-stock-14",
+        "probe-stock-16"
+      ]
+    },
+    "stock-02/A": {
+      "known": {
+        "input": 425,
+        "output": 85,
+        "micro_cny": 7140
+      },
+      "calls": 1,
+      "pending": 0,
+      "ms": 2692.727,
+      "exit": "success",
+      "role_ms": [
+        [
+          "coder",
+          2675.91,
+          "ok"
+        ]
+      ],
+      "stage_ms": [
+        [
+          "retrieval",
+          0.0
+        ],
+        [
+          "sql",
+          2688.0
+        ],
+        [
+          "summarizer",
+          0.0
+        ]
+      ],
+      "retries": 0,
+      "raw_sql": [
+        "```sql\nSELECT \n    d.region,\n    p.team,\n    SUM(b.qty - b.reserved) AS available_qty\nFROM Bins b\nINNER JOIN Depots d ON b.depot_id = d.id\nINNER JOIN People p ON d.owner = p.id\nGROUP BY d.region, p.team\nORDER BY d.region, p.team;\n```"
+      ],
+      "first_sql": "SELECT \n    d.region,\n    p.team,\n    SUM(b.qty - b.reserved) AS available_qty\nFROM Bins b\nINNER JOIN Depots d ON b.depot_id = d.id\nINNER JOIN People p ON d.owner = p.id\nGROUP BY d.region, p.team\nORDER BY d.region, p.team",
+      "last_sql": "SELECT \n    d.region,\n    p.team,\n    SUM(b.qty - b.reserved) AS available_qty\nFROM Bins b\nINNER JOIN Depots d ON b.depot_id = d.id\nINNER JOIN People p ON d.owner = p.id\nGROUP BY d.region, p.team\nORDER BY d.region, p.team",
+      "delivered_sql": "SELECT \n    d.region,\n    p.team,\n    SUM(b.qty - b.reserved) AS available_qty\nFROM Bins b\nINNER JOIN Depots d ON b.depot_id = d.id\nINNER JOIN People p ON d.owner = p.id\nGROUP BY d.region, p.team\nORDER BY d.region, p.team",
+      "rows": [
+        [
+          "北",
+          "乙",
+          1
+        ],
+        [
+          "北",
+          "甲",
+          6
+        ],
+        [
+          "南",
+          "乙",
+          10
+        ]
+      ],
+      "tables": [
+        [
+          "Bins",
+          "Depots",
+          "Holds",
+          "Moves",
+          "People"
+        ]
+      ],
+      "first_base": false,
+      "first_robust": false,
+      "base": false,
+      "strict": false,
+      "judge": null,
+      "variant_failures": [
+        "movement",
+        "new_bin",
+        "above",
+        "ties",
+        "tail",
+        "supply_balanced",
+        "probe-stock-07",
+        "probe-stock-14",
+        "probe-stock-16"
+      ]
+    }
+  },
+  "combined_including_reserves": {
+    "input": 7269,
+    "output": 1086,
+    "calls": 11,
+    "micro_cny": 113292
+  },
+  "old_pending": [
+    1
+  ],
+  "new_pending": [],
+  "missing": [],
+  "duration_seconds": 26.8,
+  "pilot_valid": true
+}

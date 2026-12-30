@@ -1,0 +1,385 @@
+{
+  "scope": "Targeted regression fixtures, including one unchanged positive control. No model calls.",
+  "comparison": "Ordered row values on the original snapshot vs original plus one targeted fixture per mutant.",
+  "limitations": "Chosen counterexamples, not an unbiased estimate of natural SQL correctness.",
+  "database_sha256": "7651ba378ac2fcd0dfc3c66fb101f7a7eed3ba39a612ec642b96e20702061f15",
+  "data_sha256": "c6c5336d9c5441217bab7685b0142f098cd05f5a25318fb04009bd2f9b5b3daf",
+  "sqlite_version": "3.40.1",
+  "mutants": 5,
+  "detected_original": 1,
+  "detected_with_fixtures": 5,
+  "details": [
+    {
+      "id": "T019",
+      "split": "test",
+      "mistake": "count_lines_as_units",
+      "reference_sql": "SELECT SUM(l.Quantity) FROM Invoice i JOIN InvoiceLine l ON l.InvoiceId = i.InvoiceId WHERE i.BillingCountry = 'Brazil' AND i.InvoiceDate >= '2023-01-01' AND i.InvoiceDate < '2023-07-01'",
+      "mutant_sql": "SELECT COUNT(*) FROM Invoice i JOIN InvoiceLine l ON l.InvoiceId = i.InvoiceId WHERE i.BillingCountry = 'Brazil' AND i.InvoiceDate >= '2023-01-01' AND i.InvoiceDate < '2023-07-01'",
+      "original": {
+        "reference_rows": [
+          [
+            11
+          ]
+        ],
+        "mutant_rows": [
+          [
+            11
+          ]
+        ],
+        "detected": false
+      },
+      "change": {
+        "InvoiceLineId": 953,
+        "Quantity": 3,
+        "recompute_invoice": true
+      },
+      "counterfactual": {
+        "reference_rows": [
+          [
+            13
+          ]
+        ],
+        "mutant_rows": [
+          [
+            11
+          ]
+        ],
+        "detected": true
+      }
+    },
+    {
+      "id": "T028",
+      "split": "test",
+      "mistake": "use_list_price",
+      "reference_sql": "SELECT g.Name, ROUND(SUM(l.Quantity * l.UnitPrice), 2) AS sales FROM Genre g JOIN Track t ON t.GenreId = g.GenreId JOIN InvoiceLine l ON l.TrackId = t.TrackId GROUP BY g.Name ORDER BY sales DESC, g.Name LIMIT 3",
+      "mutant_sql": "SELECT g.Name, ROUND(SUM(l.Quantity * t.UnitPrice), 2) AS sales FROM Genre g JOIN Track t ON t.GenreId = g.GenreId JOIN InvoiceLine l ON l.TrackId = t.TrackId GROUP BY g.Name ORDER BY sales DESC, g.Name LIMIT 3",
+      "original": {
+        "reference_rows": [
+          [
+            "Rock",
+            826.65
+          ],
+          [
+            "Latin",
+            382.14
+          ],
+          [
+            "Metal",
+            261.36
+          ]
+        ],
+        "mutant_rows": [
+          [
+            "Rock",
+            826.65
+          ],
+          [
+            "Latin",
+            382.14
+          ],
+          [
+            "Metal",
+            261.36
+          ]
+        ],
+        "detected": false
+      },
+      "change": {
+        "InvoiceLineId": 1,
+        "UnitPrice": 0.49,
+        "recompute_invoice": true
+      },
+      "counterfactual": {
+        "reference_rows": [
+          [
+            "Rock",
+            826.15
+          ],
+          [
+            "Latin",
+            382.14
+          ],
+          [
+            "Metal",
+            261.36
+          ]
+        ],
+        "mutant_rows": [
+          [
+            "Rock",
+            826.65
+          ],
+          [
+            "Latin",
+            382.14
+          ],
+          [
+            "Metal",
+            261.36
+          ]
+        ],
+        "detected": true
+      }
+    },
+    {
+      "id": "T038",
+      "split": "test",
+      "mistake": "use_customer_country",
+      "reference_sql": "SELECT i.BillingCountry, SUM(l.Quantity) AS units FROM Invoice i JOIN InvoiceLine l ON l.InvoiceId = i.InvoiceId JOIN Track t ON t.TrackId = l.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Jazz' GROUP BY i.BillingCountry ORDER BY units DESC, i.BillingCountry LIMIT 4",
+      "mutant_sql": "SELECT c.Country, SUM(l.Quantity) AS units FROM Invoice i JOIN Customer c ON c.CustomerId = i.CustomerId JOIN InvoiceLine l ON l.InvoiceId = i.InvoiceId JOIN Track t ON t.TrackId = l.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Jazz' GROUP BY c.Country ORDER BY units DESC, c.Country LIMIT 4",
+      "original": {
+        "reference_rows": [
+          [
+            "USA",
+            22
+          ],
+          [
+            "Canada",
+            13
+          ],
+          [
+            "France",
+            11
+          ],
+          [
+            "India",
+            10
+          ]
+        ],
+        "mutant_rows": [
+          [
+            "USA",
+            22
+          ],
+          [
+            "Canada",
+            13
+          ],
+          [
+            "France",
+            11
+          ],
+          [
+            "India",
+            10
+          ]
+        ],
+        "detected": false
+      },
+      "change": {
+        "InvoiceId": 5,
+        "BillingCountry": "Canada"
+      },
+      "counterfactual": {
+        "reference_rows": [
+          [
+            "USA",
+            21
+          ],
+          [
+            "Canada",
+            14
+          ],
+          [
+            "France",
+            11
+          ],
+          [
+            "India",
+            10
+          ]
+        ],
+        "mutant_rows": [
+          [
+            "USA",
+            22
+          ],
+          [
+            "Canada",
+            13
+          ],
+          [
+            "France",
+            11
+          ],
+          [
+            "India",
+            10
+          ]
+        ],
+        "detected": true
+      }
+    },
+    {
+      "id": "T030",
+      "split": "test",
+      "mistake": "forget_distinct",
+      "reference_sql": "SELECT c.CustomerId, c.FirstName, c.LastName, COUNT(DISTINCT l.TrackId) AS diversity FROM Customer c JOIN Invoice i ON i.CustomerId = c.CustomerId JOIN InvoiceLine l ON l.InvoiceId = i.InvoiceId GROUP BY c.CustomerId, c.FirstName, c.LastName ORDER BY diversity DESC, c.CustomerId LIMIT 3",
+      "mutant_sql": "SELECT c.CustomerId, c.FirstName, c.LastName, COUNT(l.TrackId) AS diversity FROM Customer c JOIN Invoice i ON i.CustomerId = c.CustomerId JOIN InvoiceLine l ON l.InvoiceId = i.InvoiceId GROUP BY c.CustomerId, c.FirstName, c.LastName ORDER BY diversity DESC, c.CustomerId LIMIT 3",
+      "original": {
+        "reference_rows": [
+          [
+            1,
+            "Lu\u00eds",
+            "Gon\u00e7alves",
+            38
+          ],
+          [
+            2,
+            "Leonie",
+            "K\u00f6hler",
+            38
+          ],
+          [
+            3,
+            "Fran\u00e7ois",
+            "Tremblay",
+            38
+          ]
+        ],
+        "mutant_rows": [
+          [
+            1,
+            "Lu\u00eds",
+            "Gon\u00e7alves",
+            38
+          ],
+          [
+            2,
+            "Leonie",
+            "K\u00f6hler",
+            38
+          ],
+          [
+            3,
+            "Fran\u00e7ois",
+            "Tremblay",
+            38
+          ]
+        ],
+        "detected": false
+      },
+      "change": {
+        "copy_of_line": 1,
+        "InvoiceId": 12,
+        "InvoiceLineId": 10000,
+        "recompute_invoice": true
+      },
+      "counterfactual": {
+        "reference_rows": [
+          [
+            1,
+            "Lu\u00eds",
+            "Gon\u00e7alves",
+            38
+          ],
+          [
+            2,
+            "Leonie",
+            "K\u00f6hler",
+            38
+          ],
+          [
+            3,
+            "Fran\u00e7ois",
+            "Tremblay",
+            38
+          ]
+        ],
+        "mutant_rows": [
+          [
+            2,
+            "Leonie",
+            "K\u00f6hler",
+            39
+          ],
+          [
+            1,
+            "Lu\u00eds",
+            "Gon\u00e7alves",
+            38
+          ],
+          [
+            3,
+            "Fran\u00e7ois",
+            "Tremblay",
+            38
+          ]
+        ],
+        "detected": true
+      }
+    },
+    {
+      "id": "T013",
+      "split": "test",
+      "mistake": "merge_empty_playlists_by_name",
+      "reference_sql": "SELECT p.PlaylistId, p.Name FROM Playlist p LEFT JOIN PlaylistTrack x ON x.PlaylistId = p.PlaylistId WHERE x.TrackId IS NULL ORDER BY p.PlaylistId",
+      "mutant_sql": "SELECT MIN(p.PlaylistId), p.Name FROM Playlist p LEFT JOIN PlaylistTrack x ON x.PlaylistId = p.PlaylistId WHERE x.TrackId IS NULL GROUP BY p.Name ORDER BY MIN(p.PlaylistId)",
+      "original": {
+        "reference_rows": [
+          [
+            2,
+            "Movies"
+          ],
+          [
+            4,
+            "Audiobooks"
+          ],
+          [
+            6,
+            "Audiobooks"
+          ],
+          [
+            7,
+            "Movies"
+          ]
+        ],
+        "mutant_rows": [
+          [
+            2,
+            "Movies"
+          ],
+          [
+            4,
+            "Audiobooks"
+          ]
+        ],
+        "detected": true
+      },
+      "change": {
+        "control": "No change. Movies and Audiobooks already have duplicate names."
+      },
+      "counterfactual": {
+        "reference_rows": [
+          [
+            2,
+            "Movies"
+          ],
+          [
+            4,
+            "Audiobooks"
+          ],
+          [
+            6,
+            "Audiobooks"
+          ],
+          [
+            7,
+            "Movies"
+          ]
+        ],
+        "mutant_rows": [
+          [
+            2,
+            "Movies"
+          ],
+          [
+            4,
+            "Audiobooks"
+          ]
+        ],
+        "detected": true
+      }
+    }
+  ]
+}

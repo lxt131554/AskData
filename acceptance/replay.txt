@@ -1,0 +1,14 @@
+SQLite 3.40.1
+test outcomes 300 replayed SQL 299 3+ table cases 36
+A {'replayed': 58, 'matched': 57, 'delivered': 58, 'covered': 60, 'covered3': 36, 'calls': 60, 'known_tokens': 120706} P50/P95 seconds 3.64 5.99
+D {'replayed': 60, 'matched': 54, 'delivered': 60, 'covered': 48, 'covered3': 24, 'calls': 60, 'known_tokens': 80809} P50/P95 seconds 3.45 5.21
+E {'replayed': 60, 'matched': 56, 'delivered': 60, 'covered': 58, 'covered3': 34, 'calls': 60, 'known_tokens': 96060} P50/P95 seconds 3.59 5.29
+F {'replayed': 57, 'matched': 54, 'delivered': 57, 'covered': 58, 'covered3': 34, 'calls': 118, 'known_tokens': 205809} P50/P95 seconds 8.11 12.66
+H {'replayed': 64, 'matched': 53, 'delivered': 56, 'covered': 58, 'covered3': 34, 'calls': 249, 'known_tokens': 373522} P50/P95 seconds 13.7 23.09
+BFS newly covered 10 D vs E matches 8 9 gained ['T054'] lost []
+other 50 D vs E matches 46 47 gained ['T012'] lost []
+T003 expected [(256.18,)] failed ['F', 'H'] H [(256.17,)]
+T010 expected [('CA', 13.86)] failed ['A', 'D', 'E', 'F', 'H'] H [(None, 13.86), ('CA', 13.86)]
+T036 expected [('AAC audio file', 0.99), ('MP3', 0.99), ('Protected AAC audio file', 0.99), ('Protected MPEG-4 video file', 1.99), ('Purchased AAC audio file', 0.99)] failed ['F', 'H'] H [('AAC audio file', 0.99), ('Protected AAC audio file', 0.99), ('Protected MPEG-4 video file', 1.99), ('Purchased AAC audio file', 0.99)]
+T058 expected [('Djavan', 5), ('Jorge Ben', 2), ('Tim Maia', 2)] failed ['A', 'D', 'E', 'H'] H [('Djavan', 3), ('Djavan', 2), ('Jorge Ben', 2)]
+Database hash unchanged 7651ba378ac2fcd0dfc3c66fb101f7a7eed3ba39a612ec642b96e20702061f15

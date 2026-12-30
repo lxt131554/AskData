@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+chroma_db/
+*.db
+# ...but ship the demo database, or a fresh clone has nothing to query.
+# chinook is a public sample dataset (~1MB), no private data involved.
+!data/chinook.db
+/venv
+/.venv/
+/.models/
+/.pytest_cache/
+/.runtime/
